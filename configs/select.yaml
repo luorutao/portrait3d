@@ -1,0 +1,23 @@
+# Settings for `portrait3d select`. These are the defaults; delete any line to keep its default.
+# Thresholds were set on synthetic footage and still need tuning on real captures.
+select:
+  target_frames: 150            # video frames to aim for; fewer if the view changes too little
+  proxy_long_edge: 960          # pixels; size used to score every frame
+  # Face region as fractions of the upright image. Default: a soft weight at the centre.
+  # roi: {x: 0.25, y: 0.15, width: 0.5, height: 0.6}
+
+  focus_window_s: 1.0           # neighbours used to judge sharpness
+  focus_min_ratio: 0.55         # reject frames below this share of their neighbours' sharpness
+  still_focus_min_ratio: 0.25   # the same for photographs, compared with their folder
+
+  max_clipped_highlights: 0.05  # share of the face region
+  max_clipped_shadows: 0.35     # dark hair may legitimately be near black
+
+  duplicate_mad: 0.8            # 8-bit levels
+  min_view_step: 0.005          # fraction of image width
+  candidates_per_step: 3        # frames per step compared at original resolution
+
+  hdr_policy: tonemap           # or "error" to refuse HDR clips
+
+  include: []                   # e.g. ["pass01.mov:120", "closeups/IMG_0001.HEIC"]
+  exclude: []                   # e.g. ["pass01.mov:300-360"]

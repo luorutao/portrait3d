@@ -1,0 +1,14 @@
+[project]
+name = "portrait3d-david-backend"
+version = "0.1.0"
+description = "Isolated environment for DAViD human normals and segmentation, and normal-guided refinement"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
+    "opencv-python-headless>=5.1.0.95",
+    "scipy>=1.18.1",
+]
+
+[tool.uv]
+package = false

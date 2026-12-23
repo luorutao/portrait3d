@@ -1,0 +1,41 @@
+# Environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Private data and generated results: never commit
+runs/
+captures/
+*.mov
+*.MOV
+*.mp4
+*.MP4
+*.m4v
+*.heic
+*.HEIC
+*.heif
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.png
+*.PNG
+*.tif
+*.tiff
+*.dng
+*.DNG
+*.ply
+*.obj
+*.stl
+*.3mf
+*.glb
+*.gcode
+*.npy
+*.npz
+
+# Machine-local settings
+.claude/settings.local.json

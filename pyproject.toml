@@ -1,0 +1,41 @@
+[project]
+name = "portrait3d"
+version = "0.1.0"
+description = "Local, reproducible pipeline from smartphone footage to a printable portrait bust"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "pi-heif>=1.4.0",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.5",
+]
+
+[project.scripts]
+portrait3d = "portrait3d.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/portrait3d"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

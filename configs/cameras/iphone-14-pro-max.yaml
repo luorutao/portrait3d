@@ -1,0 +1,26 @@
+# Camera profile for Apple iPhone 14 Pro Max, rear cameras. Contains no capture data.
+# "nominal" values are specifications and only bound the search. "capture_modes" holds
+# self-calibrated values. None were checked with a calibration target yet.
+device: iPhone 14 Pro Max
+main_camera:
+  match_lens_model: "iPhone 14 Pro Max back triple camera 6.86mm f/1.78"
+  nominal:
+    focal_length_mm: 6.86            # from the lens name in the MOV file
+    aperture: 1.78
+    equivalent_focal_length_mm: 24   # marketing value; never used as a pixel focal length
+    pixel_pitch_um: 1.22             # 48 MP pixel, from published reviews
+    sensor_pixels: [8064, 6048]
+    stabilization: sensor-shift optical; electronic crop possible and not reported in the file
+capture_modes:
+  uhd-30-portrait-1x:
+    match: {width: 2160, height: 3840, codec: hevc, equivalent_focal_length_mm: 24}
+    model: SIMPLE_RADIAL              # focal length, centre x, centre y, distortion
+    # Using the full sensor width would give 2677 px. Cropping only makes it longer.
+    shortest_possible_focal_px: 2677
+    longest_plausible_focal_px: 3750  # 1.4 times the full-width value
+    prior: [3371, 1080, 1920, -0.018] # full scene, 239 frames of three clips
+    observed_focal_range_px: [3274, 3521]     # clips and halves of clips
+    observed_distortion_range: [-0.027, 0.008]
+    electronic_crop_factor: 1.26      # derived from the prior; includes focus breathing
+    frame_to_frame: focal length within about 1.5 percent, centre within about 30 px
+    status: self-calibrated, not verified with a target

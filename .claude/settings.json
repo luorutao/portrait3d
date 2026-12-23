@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./runs/private/**)",
+      "Read(~/portrait3d-captures/**)"
+    ]
+  }
+}

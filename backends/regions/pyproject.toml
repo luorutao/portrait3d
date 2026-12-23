@@ -1,0 +1,11 @@
+[project]
+name = "portrait3d-regions-backend"
+version = "0.1.0"
+description = "Isolated environment for local face landmarks and person-part segmentation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mediapipe==1.5.0",
+]
+
+[tool.uv]
+package = false
